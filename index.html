@@ -1,23 +1,395 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080b12"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="InviBrowser"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>InviBrowser</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="InviBrowser">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>InviBrowser</title>
+
 <style>
-:root{color-scheme:dark;--bg:#080b12;--panel:#111827;--line:#253044;--muted:#94a3b8;--green:#25d695;--red:#ff4d67}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f8fafc;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}header{height:58px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:.2px;font-size:19px}.brand span{color:var(--green)}.pill{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:6px 9px;border-radius:20px}.camera{position:relative;background:#000;border:1px solid var(--line);border-radius:18px;overflow:hidden;height:190px}.camera video{width:100%;height:100%;object-fit:cover}.camera .placeholder{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);text-align:center;padding:20px}.camtop{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.live{background:#34131c;color:#ff7183;border-radius:20px;padding:6px 9px;font-size:11px;font-weight:700}.live:before{content:'● ';font-size:9px}.camcontrols{display:flex;gap:8px;margin-top:10px}.btn{border:1px solid var(--line);background:#172033;color:white;padding:12px 14px;border-radius:12px;font-weight:650;flex:1}.btn.primary{background:var(--green);border-color:var(--green);color:#04140e}.btn.stop{background:#3a1420;border-color:#70283a;color:#ff9aaa}.btn:disabled{opacity:.45}.browser{margin-top:18px}.label{font-size:12px;color:var(--muted);margin:0 0 8px}.address{display:flex;gap:7px}.address input{min-width:0;flex:1;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:white;padding:13px;font-size:14px}.address button{background:#26344a;color:white;border:0;border-radius:12px;padding:0 15px;font-weight:700}.framewrap{margin-top:9px;height:calc(100dvh - 430px);min-height:220px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white}.framewrap iframe{width:100%;height:100%;border:0;background:white}.hint{font-size:11px;color:var(--muted);line-height:1.45;margin:9px 2px}.foot{display:flex;justify-content:space-between;align-items:center;margin:14px 2px;color:var(--muted);font-size:11px}.foot button{background:none;border:0;color:#8ddfc1;font-size:12px}.toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:18px;right:18px;background:#1d293b;border:1px solid #34445d;padding:12px 14px;border-radius:12px;display:none;font-size:13px;z-index:5}.recording{border-color:#8a263b;box-shadow:0 0 0 1px #8a263b inset}
-</style></head>
+:root {
+  color-scheme: dark;
+  --bg:#080b12;
+  --panel:#151e2e;
+  --green:#25d695;
+  --red:#ff405d;
+  --muted:#94a3b8;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:white;
+  font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+  padding-top:env(safe-area-inset-top);
+  overflow:hidden;
+}
+
+header {
+  height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 14px;
+}
+
+.brand {
+  font-size:20px;
+  font-weight:800;
+}
+
+.brand span { color:var(--green); }
+
+.status {
+  color:var(--muted);
+  font-size:11px;
+  border:1px solid #344054;
+  padding:6px 9px;
+  border-radius:20px;
+}
+
+.address {
+  display:flex;
+  gap:7px;
+  padding:0 10px 8px;
+}
+
+.address input {
+  flex:1;
+  min-width:0;
+  padding:13px;
+  border-radius:12px;
+  border:1px solid #344054;
+  background:var(--panel);
+  color:white;
+  font-size:14px;
+}
+
+.address button {
+  border:0;
+  border-radius:12px;
+  background:var(--green);
+  color:#06150f;
+  padding:0 18px;
+  font-weight:800;
+}
+
+.browser {
+  position:absolute;
+  top:104px;
+  left:10px;
+  right:10px;
+  bottom:calc(86px + env(safe-area-inset-bottom));
+  overflow:hidden;
+  background:white;
+  border-radius:15px;
+}
+
+iframe {
+  width:100%;
+  height:100%;
+  border:0;
+  background:white;
+}
+
+.camera {
+  position:fixed;
+  z-index:10;
+  top:calc(env(safe-area-inset-top) + 112px);
+  right:17px;
+  width:112px;
+  height:145px;
+  border:2px solid #64748b;
+  border-radius:15px;
+  overflow:hidden;
+  background:#111827;
+  box-shadow:0 5px 22px #0009;
+}
+
+.camera video {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.camera-status {
+  position:absolute;
+  bottom:5px;
+  left:4px;
+  right:4px;
+  text-align:center;
+  font-size:9px;
+  background:#111827dd;
+  padding:5px 2px;
+  border-radius:7px;
+}
+
+.recording {
+  color:#ff8092;
+  font-weight:800;
+}
+
+.controls {
+  position:fixed;
+  z-index:20;
+  bottom:calc(8px + env(safe-area-inset-bottom));
+  left:10px;
+  right:10px;
+  display:flex;
+  gap:7px;
+  padding:8px;
+  border-radius:16px;
+  background:#151e2eee;
+  border:1px solid #344054;
+}
+
+.controls button {
+  flex:1;
+  min-width:0;
+  padding:13px 5px;
+  border:0;
+  border-radius:10px;
+  background:#26344a;
+  color:white;
+  font-size:12px;
+  font-weight:700;
+}
+
+.controls .start {
+  background:var(--green);
+  color:#06150f;
+}
+
+.controls .stop {
+  background:#7e2034;
+  color:white;
+}
+
+.toast {
+  display:none;
+  position:fixed;
+  z-index:30;
+  left:15px;
+  right:15px;
+  bottom:100px;
+  padding:13px;
+  background:#25344a;
+  border-radius:12px;
+  font-size:13px;
+}
+
+@media(min-width:700px) {
+  .browser { max-width:900px; margin:auto; }
+  .camera { right:25px; }
+}
+</style>
+</head>
+
 <body>
-<header><div class="brand">Invi<span>Browser</span></div><div class="pill">CÁMARA + WEB</div></header>
-<section class="camera" id="cameraBox"><video id="preview" autoplay muted playsinline></video><div class="placeholder" id="placeholder">Activa la cámara para comenzar.<br>La vista previa permanecerá visible mientras navegas aquí.</div><div class="camtop"><span class="live" id="liveBadge" style="display:none">GRABANDO</span><span class="pill" id="camStatus">Cámara apagada</span></div></section>
-<div class="camcontrols"><button class="btn" id="cameraBtn">Activar cámara</button><button class="btn primary" id="recordBtn" disabled>● Grabar</button><button class="btn" id="switchBtn" disabled>Girar</button></div>
-<section class="browser"><p class="label">NAVEGADOR</p><div class="address"><input id="url" type="url" value="https://www.google.com/webhp?igu=1" placeholder="Escribe una dirección web"><button id="go">IR</button></div><div class="framewrap"><iframe id="web" title="Navegador integrado" src="https://www.google.com/webhp?igu=1" allow="camera; microphone; fullscreen; autoplay" referrerpolicy="no-referrer"></iframe></div><p class="hint">Algunos sitios bloquean mostrarse dentro de otras aplicaciones. Si una página no carga, prueba otra o ábrela en Safari. Mantén visible esta app para que iOS no suspenda la cámara.</p></section>
-<div class="foot"><span id="timer">Listo para grabar</span><button id="installHelp">Agregar a inicio</button></div><div class="toast" id="toast"></div>
+
+<header>
+  <div class="brand">Invi<span>Browser</span></div>
+  <div class="status">CÁMARA + WEB</div>
+</header>
+
+<div class="address">
+  <input id="url" value="https://www.google.com/webhp?igu=1"
+  placeholder="Escribe una dirección">
+  <button id="go">IR</button>
+</div>
+
+<main class="browser">
+  <iframe id="web"
+  title="Navegador web"
+  src="https://www.google.com/webhp?igu=1"
+  allow="fullscreen; autoplay"
+  referrerpolicy="no-referrer">
+  </iframe>
+</main>
+
+<div class="camera">
+  <video id="preview" autoplay muted playsinline></video>
+  <div class="camera-status" id="cameraStatus">
+    CÁMARA APAGADA
+  </div>
+</div>
+
+<div class="controls">
+  <button id="cameraBtn">CÁMARA</button>
+  <button id="recordBtn" class="start" disabled>● GRABAR</button>
+  <button id="switchBtn" disabled>GIRAR</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-const $=id=>document.getElementById(id);let stream=null,recorder=null,chunks=[],facing='environment',started=0,tick=null;
-function say(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3500)}
-async function camera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('preview').srcObject=null;$('placeholder').style.display='grid';$('cameraBtn').textContent='Activar cámara';$('camStatus').textContent='Cámara apagada';$('recordBtn').disabled=true;$('switchBtn').disabled=true;return}try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:true});$('preview').srcObject=stream;$('placeholder').style.display='none';$('cameraBtn').textContent='Apagar cámara';$('camStatus').textContent='Cámara activa';$('recordBtn').disabled=false;$('switchBtn').disabled=false}catch(e){say('No se pudo acceder a la cámara. Revisa los permisos de Safari y usa HTTPS.')}}
-function format(s){let m=Math.floor(s/60),r=s%60;return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0')}
-function record(){if(!stream)return;if(recorder&&recorder.state==='recording'){recorder.stop();return}chunks=[];let mime=MediaRecorder.isTypeSupported('video/mp4')?'video/mp4':'video/webm';try{recorder=new MediaRecorder(stream,{mimeType:mime})}catch(e){recorder=new MediaRecorder(stream)}recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{let blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a'),ext=blob.type.includes('mp4')?'mp4':'webm';a.href=url;a.download='InviBrowser-'+new Date().toISOString().replace(/[:.]/g,'-')+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);$('recordBtn').textContent='● Grabar';$('recordBtn').className='btn primary';$('cameraBox').classList.remove('recording');$('liveBadge').style.display='none';clearInterval(tick);$('timer').textContent='Grabación guardada en Archivos/Descargas';say('Grabación finalizada. Busca el vídeo en Descargas o Archivos.')};recorder.start(1000);started=Date.now();$('recordBtn').textContent='■ Detener';$('recordBtn').className='btn stop';$('cameraBox').classList.add('recording');$('liveBadge').style.display='inline-block';tick=setInterval(()=>$('timer').textContent='Grabando · '+format(Math.floor((Date.now()-started)/1000)),500)}
-function navigate(){let v=$('url').value.trim();if(!v)return;if(!/^https?:\/\//i.test(v))v='https://'+v;$('url').value=v;$('web').src=v}
-$('cameraBtn').onclick=camera;$('recordBtn').onclick=record;$('go').onclick=navigate;$('url').addEventListener('keydown',e=>{if(e.key==='Enter')navigate()});$('switchBtn').onclick=async()=>{facing=facing==='environment'?'user':'environment';if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;await camera()}};$('installHelp').onclick=()=>say('En Safari: toca Compartir y luego “Agregar a pantalla de inicio”. Primero debes publicar esta carpeta en una dirección HTTPS.');
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+const $ = id => document.getElementById(id);
+
+let stream = null;
+let recorder = null;
+let chunks = [];
+let facing = "environment";
+
+function message(text) {
+  const t = $("toast");
+  t.textContent = text;
+  t.style.display = "block";
+  setTimeout(() => t.style.display = "none", 3500);
+}
+
+async function activateCamera() {
+  if (stream) {
+    if (recorder && recorder.state === "recording") {
+      message("Detén primero la grabación.");
+      return;
+    }
+
+    stream.getTracks().forEach(track => track.stop());
+    stream = null;
+    $("preview").srcObject = null;
+    $("cameraStatus").textContent = "CÁMARA APAGADA";
+    $("cameraBtn").textContent = "CÁMARA";
+    $("recordBtn").disabled = true;
+    $("switchBtn").disabled = true;
+    return;
+  }
+
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: facing,
+        width: { ideal: 1280 },
+        height: { ideal: 720 }
+      },
+      audio: true
+    });
+
+    $("preview").srcObject = stream;
+    $("cameraStatus").textContent = "CÁMARA ACTIVA";
+    $("cameraBtn").textContent = "APAGAR";
+    $("recordBtn").disabled = false;
+    $("switchBtn").disabled = false;
+
+  } catch (error) {
+    message("No se pudo activar la cámara. Comprueba los permisos.");
+  }
+}
+
+function startRecording() {
+  if (!stream) return;
+
+  if (recorder && recorder.state === "recording") {
+    recorder.stop();
+    return;
+  }
+
+  chunks = [];
+
+  let mime = "";
+
+  if (MediaRecorder.isTypeSupported("video/mp4")) {
+    mime = "video/mp4";
+  } else if (MediaRecorder.isTypeSupported("video/webm")) {
+    mime = "video/webm";
+  }
+
+  try {
+    recorder = mime
+      ? new MediaRecorder(stream, {mimeType:mime})
+      : new MediaRecorder(stream);
+  } catch (error) {
+    message("Este navegador no admite grabación.");
+    return;
+  }
+
+  recorder.ondataavailable = event => {
+    if (event.data.size) chunks.push(event.data);
+  };
+
+  recorder.onstop = () => {
+    const blob = new Blob(chunks, {
+      type: recorder.mimeType || "video/webm"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+
+    const ext = blob.type.includes("mp4") ? "mp4" : "webm";
+
+    a.href = url;
+    a.download = "InviBrowser-" + Date.now() + "." + ext;
+    a.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+
+    $("recordBtn").textContent = "● GRABAR";
+    $("recordBtn").className = "start";
+    $("cameraStatus").textContent = "CÁMARA ACTIVA";
+
+    message("Grabación finalizada. Revisa tus descargas.");
+  };
+
+  recorder.start(1000);
+
+  $("recordBtn").textContent = "■ DETENER";
+  $("recordBtn").className = "stop";
+  $("cameraStatus").textContent = "● GRABANDO";
+  $("cameraStatus").classList.add("recording");
+}
+
+function navigate() {
+  let value = $("url").value.trim();
+
+  if (!value) return;
+
+  if (!/^https?:\/\//i.test(value)) {
+    value = "https://" + value;
+  }
+
+  $("url").value = value;
+  $("web").src = value;
+}
+
+async function switchCamera() {
+  if (!stream) return;
+
+  if (recorder && recorder.state === "recording") {
+    message("Detén la grabación antes de girar la cámara.");
+    return;
+  }
+
+  stream.getTracks().forEach(track => track.stop());
+  stream = null;
+
+  facing = facing === "environment" ? "user" : "environment";
+
+  await activateCamera();
+}
+
+$("cameraBtn").addEventListener("click", activateCamera);
+$("recordBtn").addEventListener("click", startRecording);
+$("switchBtn").addEventListener("click", switchCamera);
+$("go").addEventListener("click", navigate);
+
+$("url").addEventListener("keydown", event => {
+  if (event.key === "Enter") navigate();
+});
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+
+</body>
+</html>
+
