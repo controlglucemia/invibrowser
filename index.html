@@ -4,231 +4,126 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080b12">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="InviBrowser">
-<link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<title>InviBrowser</title>
-
+<title>Google</title>
 <style>
-:root {
-  color-scheme: dark;
-  --bg:#080b12;
-  --panel:#151e2e;
-  --green:#25d695;
-  --red:#ff405d;
-  --muted:#94a3b8;
-}
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:white;
-  font-family:-apple-system,BlinkMacSystemFont,sans-serif;
-  padding-top:env(safe-area-inset-top);
-  overflow:hidden;
-}
-
-header {
-  height:48px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 14px;
-}
-
-.brand {
-  font-size:20px;
-  font-weight:800;
-}
-
-.brand span { color:var(--green); }
-
-.status {
-  color:var(--muted);
-  font-size:11px;
-  border:1px solid #344054;
-  padding:6px 9px;
-  border-radius:20px;
-}
-
-.address {
-  display:flex;
-  gap:7px;
-  padding:0 10px 8px;
-}
-
-.address input {
-  flex:1;
-  min-width:0;
-  padding:13px;
-  border-radius:12px;
-  border:1px solid #344054;
-  background:var(--panel);
-  color:white;
-  font-size:14px;
-}
-
-.address button {
-  border:0;
-  border-radius:12px;
-  background:var(--green);
-  color:#06150f;
-  padding:0 18px;
-  font-weight:800;
-}
-
-.browser {
-  position:absolute;
-  top:104px;
-  left:10px;
-  right:10px;
-  bottom:calc(86px + env(safe-area-inset-bottom));
-  overflow:hidden;
-  background:white;
-  border-radius:15px;
-}
-
-iframe {
-  width:100%;
-  height:100%;
-  border:0;
-  background:white;
-}
-
-.camera {
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff}
+#web{
   position:fixed;
-  z-index:10;
-  top:calc(env(safe-area-inset-top) + 112px);
-  right:17px;
-  width:0px;
-  height:0px;
-  border:2px solid #64748b;
-  border-radius:15px;
-  overflow:hidden;
-  background:#111827;
-  box-shadow:0 5px 22px #0009;
-}
-
-.camera video {
+  inset:0;
   width:100%;
   height:100%;
-  object-fit:cover;
+  border:0;
+  background:#fff;
 }
-
-.camera-status {
-  position:absolute;
-  bottom:5px;
-  left:4px;
-  right:4px;
-  text-align:center;
-  font-size:9px;
-  background:#111827dd;
-  padding:5px 2px;
-  border-radius:7px;
-}
-
-.recording {
-  color:#ff8092;
-  font-weight:800;
-}
-
-.controls {
+#menuButton{
   position:fixed;
   z-index:20;
-  bottom:calc(8px + env(safe-area-inset-bottom));
-  left:10px;
-  right:10px;
-  display:flex;
-  gap:7px;
-  padding:8px;
-  border-radius:16px;
-  background:#151e2eee;
-  border:1px solid #344054;
+  right:16px;
+  bottom:calc(20px + env(safe-area-inset-bottom));
+  width:54px;
+  height:54px;
+  border:0;
+  border-radius:50%;
+  background:#202124;
+  color:white;
+  font-size:25px;
+  box-shadow:0 3px 12px #0004;
 }
-
-.controls button {
-  flex:1;
-  min-width:0;
-  padding:13px 5px;
+#tools{
+  display:none;
+  position:fixed;
+  z-index:19;
+  right:16px;
+  bottom:calc(84px + env(safe-area-inset-bottom));
+  width:190px;
+  padding:10px;
+  border-radius:16px;
+  background:#202124;
+  box-shadow:0 4px 20px #0005;
+}
+#tools.open{display:grid;gap:8px}
+#tools button{
   border:0;
   border-radius:10px;
-  background:#26344a;
-  color:white;
-  font-size:12px;
+  padding:13px 10px;
+  font-size:14px;
   font-weight:700;
-}
-
-.controls .start {
-  background:var(--green);
-  color:#06150f;
-}
-
-.controls .stop {
-  background:#7e2034;
+  background:#3c4043;
   color:white;
 }
-
-.toast {
+#tools button:disabled{opacity:.4}
+#tools .record{background:#16c784;color:#062116}
+#tools .stop{background:#c52236;color:white}
+#cameraBox{
+  display:none;
+  position:fixed;
+  z-index:15;
+  top:calc(env(safe-area-inset-top) + 12px);
+  right:12px;
+  width:76px;
+  height:76px;
+  border:2px solid #16c784;
+  border-radius:12px;
+  overflow:hidden;
+  background:#202124;
+}
+#cameraBox.active{display:block}
+#preview{width:100%;height:100%;object-fit:cover}
+#recordingDot{
+  display:none;
+  position:absolute;
+  top:5px;
+  left:5px;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:#ff263f;
+  border:1px solid white;
+}
+#recordingDot.on{display:block}
+#notice{
   display:none;
   position:fixed;
   z-index:30;
-  left:15px;
-  right:15px;
-  bottom:100px;
-  padding:13px;
-  background:#25344a;
-  border-radius:12px;
-  font-size:13px;
-}
-
-@media(min-width:700px) {
-  .browser { max-width:900px; margin:auto; }
-  .camera { right:25px; }
+  top:calc(env(safe-area-inset-top) + 12px);
+  left:50%;
+  transform:translateX(-50%);
+  padding:10px 14px;
+  border-radius:20px;
+  background:#202124;
+  color:white;
+  font:13px Arial,sans-serif;
+  white-space:nowrap;
 }
 </style>
 </head>
-
 <body>
 
-<header>
-  <div class="brand">Invi<span>Browser</span></div>
-  <div class="status">CÁMARA + WEB</div>
-</header>
-
-<div class="address">
-  <input id="url" value="https://www.google.com/webhp?igu=1"
-  placeholder="Escribe una dirección">
-  <button id="go">IR</button>
-</div>
-
-<main class="browser">
-  <iframe id="web"
-  title="Navegador web"
+<iframe id="web"
+  title="Google"
   src="https://www.google.com/webhp?igu=1"
   allow="fullscreen; autoplay"
   referrerpolicy="no-referrer">
-  </iframe>
-</main>
+</iframe>
 
-<div class="camera">
+<div id="cameraBox">
   <video id="preview" autoplay muted playsinline></video>
-  <div class="camera-status" id="cameraStatus">
-    CÁMARA APAGADA
-  </div>
+  <span id="recordingDot"></span>
 </div>
 
-<div class="controls">
-  <button id="cameraBtn">CÁMARA</button>
-  <button id="recordBtn" class="start" disabled>● GRABAR</button>
-  <button id="switchBtn" disabled>GIRAR</button>
+<button id="menuButton" aria-label="Abrir herramientas">☰</button>
+
+<div id="tools">
+  <button id="cameraBtn">ACTIVAR CÁMARA</button>
+  <button id="recordBtn" class="record" disabled>● GRABAR</button>
+  <button id="switchBtn" disabled>GIRAR CÁMARA</button>
 </div>
 
-<div class="toast" id="toast"></div>
+<div id="notice"></div>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -237,159 +132,118 @@ let stream = null;
 let recorder = null;
 let chunks = [];
 let facing = "environment";
+let noticeTimer;
 
-function message(text) {
-  const t = $("toast");
-  t.textContent = text;
-  t.style.display = "block";
-  setTimeout(() => t.style.display = "none", 3500);
+function message(text){
+  const n = $("notice");
+  n.textContent = text;
+  n.style.display = "block";
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(()=>n.style.display="none",2800);
 }
 
-async function activateCamera() {
-  if (stream) {
-    if (recorder && recorder.state === "recording") {
-      message("Detén primero la grabación.");
+$("menuButton").addEventListener("click",()=>{
+  $("tools").classList.toggle("open");
+});
+
+async function activateCamera(){
+  if(stream){
+    if(recorder && recorder.state==="recording"){
+      message("Detén la grabación primero.");
       return;
     }
-
-    stream.getTracks().forEach(track => track.stop());
-    stream = null;
-    $("preview").srcObject = null;
-    $("cameraStatus").textContent = "CÁMARA APAGADA";
-    $("cameraBtn").textContent = "CÁMARA";
-    $("recordBtn").disabled = true;
-    $("switchBtn").disabled = true;
+    stream.getTracks().forEach(t=>t.stop());
+    stream=null;
+    $("preview").srcObject=null;
+    $("cameraBox").classList.remove("active");
+    $("cameraBtn").textContent="ACTIVAR CÁMARA";
+    $("recordBtn").disabled=true;
+    $("switchBtn").disabled=true;
     return;
   }
 
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({
-      video: {
-        facingMode: facing,
-        width: { ideal: 1280 },
-        height: { ideal: 720 }
-      },
-      audio: true
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:facing,width:{ideal:1280},height:{ideal:720}},
+      audio:true
     });
-
-    $("preview").srcObject = stream;
-    $("cameraStatus").textContent = "CÁMARA ACTIVA";
-    $("cameraBtn").textContent = "APAGAR";
-    $("recordBtn").disabled = false;
-    $("switchBtn").disabled = false;
-
-  } catch (error) {
-    message("No se pudo activar la cámara. Comprueba los permisos.");
+    $("preview").srcObject=stream;
+    $("cameraBox").classList.add("active");
+    $("cameraBtn").textContent="APAGAR CÁMARA";
+    $("recordBtn").disabled=false;
+    $("switchBtn").disabled=false;
+  }catch(e){
+    message("No se pudo acceder a la cámara. Revisa los permisos.");
   }
 }
 
-function startRecording() {
-  if (!stream) return;
+function startRecording(){
+  if(!stream)return;
 
-  if (recorder && recorder.state === "recording") {
+  if(recorder && recorder.state==="recording"){
     recorder.stop();
     return;
   }
 
-  chunks = [];
+  chunks=[];
+  let mime="";
+  if(MediaRecorder.isTypeSupported("video/mp4"))mime="video/mp4";
+  else if(MediaRecorder.isTypeSupported("video/webm"))mime="video/webm";
 
-  let mime = "";
-
-  if (MediaRecorder.isTypeSupported("video/mp4")) {
-    mime = "video/mp4";
-  } else if (MediaRecorder.isTypeSupported("video/webm")) {
-    mime = "video/webm";
-  }
-
-  try {
-    recorder = mime
-      ? new MediaRecorder(stream, {mimeType:mime})
-      : new MediaRecorder(stream);
-  } catch (error) {
-    message("Este navegador no admite grabación.");
+  try{
+    recorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+  }catch(e){
+    message("No se puede grabar en este navegador.");
     return;
   }
 
-  recorder.ondataavailable = event => {
-    if (event.data.size) chunks.push(event.data);
+  recorder.ondataavailable=e=>{
+    if(e.data.size)chunks.push(e.data);
   };
 
-  recorder.onstop = () => {
-    const blob = new Blob(chunks, {
-      type: recorder.mimeType || "video/webm"
-    });
-
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-
-    const ext = blob.type.includes("mp4") ? "mp4" : "webm";
-
-    a.href = url;
-    a.download = "InviBrowser-" + Date.now() + "." + ext;
+  recorder.onstop=()=>{
+    const blob=new Blob(chunks,{type:recorder.mimeType||"video/webm"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    const ext=blob.type.includes("mp4")?"mp4":"webm";
+    a.href=url;
+    a.download="video-"+Date.now()+"."+ext;
     a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
 
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-
-    $("recordBtn").textContent = "● GRABAR";
-    $("recordBtn").className = "start";
-    $("cameraStatus").textContent = "CÁMARA ACTIVA";
-
-    message("Grabación finalizada. Revisa tus descargas.");
+    $("recordBtn").textContent="● GRABAR";
+    $("recordBtn").className="record";
+    $("recordingDot").classList.remove("on");
+    message("Grabación finalizada.");
   };
 
   recorder.start(1000);
-
-  $("recordBtn").textContent = "■ DETENER";
-  $("recordBtn").className = "stop";
-  $("cameraStatus").textContent = "● GRABANDO";
-  $("cameraStatus").classList.add("recording");
+  $("recordBtn").textContent="■ DETENER GRABACIÓN";
+  $("recordBtn").className="stop";
+  $("recordingDot").classList.add("on");
 }
 
-function navigate() {
-  let value = $("url").value.trim();
-
-  if (!value) return;
-
-  if (!/^https?:\/\//i.test(value)) {
-    value = "https://" + value;
-  }
-
-  $("url").value = value;
-  $("web").src = value;
-}
-
-async function switchCamera() {
-  if (!stream) return;
-
-  if (recorder && recorder.state === "recording") {
-    message("Detén la grabación antes de girar la cámara.");
+async function switchCamera(){
+  if(!stream)return;
+  if(recorder && recorder.state==="recording"){
+    message("Detén la grabación antes de girar.");
     return;
   }
-
-  stream.getTracks().forEach(track => track.stop());
-  stream = null;
-
-  facing = facing === "environment" ? "user" : "environment";
-
+  stream.getTracks().forEach(t=>t.stop());
+  stream=null;
+  facing=facing==="environment"?"user":"environment";
   await activateCamera();
 }
 
-$("cameraBtn").addEventListener("click", activateCamera);
-$("recordBtn").addEventListener("click", startRecording);
-$("switchBtn").addEventListener("click", switchCamera);
-$("go").addEventListener("click", navigate);
+$("cameraBtn").addEventListener("click",activateCamera);
+$("recordBtn").addEventListener("click",startRecording);
+$("switchBtn").addEventListener("click",switchCamera);
 
-$("url").addEventListener("keydown", event => {
-  if (event.key === "Enter") navigate();
-});
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./sw.js").catch(()=>{});
   });
 }
 </script>
-
 </body>
 </html>
-
